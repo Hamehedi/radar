@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Wall Street Radar BD | Institutional Market Intelligence</title>
+    <meta name="title" content="Wall Street Radar BD | Institutional Market Intelligence">
+    <meta name="description" content="Fully Automated AI Market Intelligence Platform for Dhaka Stock Exchange. Featuring real-time signals, institutional whale tracking, and AI-powered financial forecasting." />
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wallstreetradar.bd/">
+    <meta property="og:title" content="Wall Street Radar BD | Institutional Market Intelligence">
+    <meta property="og:description" content="Fully Automated AI Market Intelligence Platform for Dhaka Stock Exchange. Featuring real-time signals, institutional whale tracking, and AI-powered financial forecasting.">
+    <meta property="og:site_name" content="Wall Street Radar BD">
+    <meta property="og:image" content="https://ui-avatars.com/api/?name=WSR+BD&background=0a1a2f&color=ff6633&size=512&font-size=0.33&length=2">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Wall Street Radar BD | Institutional Market Intelligence">
+    <meta property="twitter:description" content="Fully Automated AI Market Intelligence Platform for Dhaka Stock Exchange. Featuring real-time signals, institutional whale tracking, and AI-powered financial forecasting.">
+    <meta property="twitter:image" content="https://ui-avatars.com/api/?name=WSR+BD&background=0a1a2f&color=ff6633&size=512&font-size=0.33&length=2">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      :root {
+        --bg-deep: #050b14;
+        --bg-panel: #0f1623;
+        --accent: #ff6633;
+        --glass-border: rgba(255, 255, 255, 0.08);
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-deep);
+        color: #e2e8f0;
+        /* Noise Texture for premium feel */
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      /* Premium Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b; 
+        border-radius: 10px;
+        border: 1px solid var(--bg-deep);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155; 
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .glass-card {
+        background: linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.4) 100%);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+      }
+
+      .glass-card:hover {
+        border-color: rgba(255, 102, 51, 0.3);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+
+      /* Animations */
+      @keyframes radar-ping {
+        75%, 100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+      .animate-radar {
+        animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      @keyframes ticker {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-ticker {
+        animation: ticker 30s linear infinite;
+      }
+      .animate-ticker:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes fade-in-up {
+        0% { opacity: 0; transform: translateY(10px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fade-in-up 0.5s ease-out forwards;
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lightweight-charts": "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.1/+esm"
+  }
+}
+</script>
+</head>
+  <body class="antialiased h-screen overflow-hidden selection:bg-[#ff6633] selection:text-white">
+    <div id="root" class="h-full"></div>
+  </body>
+</html>
